@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Lilium QR Cards",
+  "version": "1.0.0",
+  "description": "Make contact and Wi-Fi QR cards locally, without reading sites or keeping a history.",
+  "author": "Lilium Labs",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "lilium-qr-cards@liliumlabs",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  },
+  "icons": {"48":"icon.svg","96":"icon.svg"},
+  "action": {"default_title":"Lilium QR Cards","default_popup":"index.html"},
+  "content_security_policy": {"extension_pages":"default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'none'; object-src 'none'; connect-src 'none'"}
+}

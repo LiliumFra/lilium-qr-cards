@@ -1,3 +1,0 @@
-Cette extension vous permet de générer rapidemment un QR-Code avec l'URL du site de l'onglet actuel, ou n'importe quel texte (sélectionné), le tout hors-ligne ! 👍
-
-Cela fonctionne totalement hors-ligne pour protéger votre vie privée!

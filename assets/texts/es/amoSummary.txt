@@ -1,3 +1,0 @@
-Esta extensión te permite generar rápidamente un código QR con la URL de la pestaña actual, ¡o con cualquier otro texto! 👍
-
-Funciona completamente offline, protegiendo así tu privacidad.

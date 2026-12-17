@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lilium QR Cards</title><link rel="stylesheet" href="style.css"><script defer src="vendor/qrcode.js"></script><script type="module" src="app.mjs"></script></head>
+<body><main>
+<header><img src="icon.svg" alt="" width="36" height="36"><div><h1>Lilium QR Cards</h1><p>Private by design. No websites are read.</p></div></header>
+<label for="kind">Card type</label><select id="kind"><option value="contact">Contact card (vCard)</option><option value="wifi">Wi-Fi access</option></select>
+<form id="card" autocomplete="off" method="post">
+ <fieldset id="contact"><legend>Contact details</legend>
+  <label>Given name<input name="given" maxlength="50" required></label>
+  <label>Family name<input name="family" maxlength="50"></label>
+  <label>Phone (optional)<input name="phone" type="tel" maxlength="32"></label>
+  <label>Email (optional)<input name="email" type="email" maxlength="75"></label>
+ </fieldset>
+ <fieldset id="wifi" hidden disabled><legend>Network details</legend>
+  <label>Network name (SSID)<input name="ssid" maxlength="32" required></label>
+  <label>Security<select name="security"><option value="WPA">WPA / WPA2</option><option value="nopass">Open network</option></select></label>
+  <label id="password-row">Network password<input name="password" type="password" maxlength="64" autocomplete="off" required></label>
+  <label class="check"><input name="hidden" type="checkbox"> Hidden network</label>
+  <p class="warning">Anyone who scans or photographs this code can read its network credentials. Only use a network you are allowed to share.</p>
+ </fieldset>
+ <div class="actions"><button type="submit">Generate QR</button><button type="reset">Clear</button></div>
+</form>
+<p id="status" role="status" aria-live="polite"></p>
+<div id="result" hidden><div id="qr" role="img" aria-label="Generated QR card"></div><p>No history is saved. Closing this popup clears the card.</p></div>
+</main></body></html>

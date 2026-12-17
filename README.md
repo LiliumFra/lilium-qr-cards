@@ -1,73 +1,29 @@
-# Offline QR Code Generator <img align="right" height="440" width="502" src="assets/screencasts/qrText.gif">
+# Lilium QR Cards
 
-[![Mozilla Add-on version](https://img.shields.io/amo/v/offline-qr-code-generator.svg)](https://addons.mozilla.org/de/firefox/addon/offline-qr-code-generator/?utm_source=github.com&utm_medium=git&utm_content=badge-version&utm_campaign=github)  
-[![Mozilla Add-on downloads](https://img.shields.io/amo/d/offline-qr-code-generator.svg)](https://addons.mozilla.org/de/firefox/addon/offline-qr-code-generator/?utm_source=github.com&utm_medium=git&utm_content=badge-downloads&utm_campaign=github)
-[![Mozilla Add-on users](https://img.shields.io/amo/users/offline-qr-code-generator.svg)](https://addons.mozilla.org/de/firefox/addon/offline-qr-code-generator/?utm_source=github.com&utm_medium=git&utm_content=badge-users&utm_campaign=github)
-[![Mozilla Add-on stars](https://img.shields.io/amo/stars/offline-qr-code-generator.svg)](https://addons.mozilla.org/de/firefox/addon/offline-qr-code-generator/reviews/?utm_source=github.com&utm_medium=git&utm_content=badge-stars&utm_campaign=github)
+A Firefox toolbar popup for creating **contact cards (vCard)** and **Wi-Fi access cards** from fields you enter. It does not read websites, access tabs, send data across the network, or keep a history.
 
-<img height="200" width="200" src="assets/qrbig-optimized.svg">
+## How it works
 
-This is a (Firefox) add-on (WebExtension) allowing you to generate a QR code from any website and any text.
+- **Contact card:** enter a name and optionally add a phone number and email. The QR encodes a vCard, not a link to a web service.
+- **Wi-Fi:** enter the network name and a WPA/WPA2 passphrase or select an open network. Password input is masked. Generating a QR clears the typed password; the QR itself contains it until cleared, edited or closed.
+- Anyone who scans or photographs a Wi-Fi QR can read the credentials. Only share networks you control or have permission to share.
+- No account, analytics, advertising, site permissions, clipboard access or data collection.
 
-In contrast to many other add-ons, which use Google Web APIs for that, this add-on works completely offline. **This QR code generator puts your privacy first!** It does this by working _offline_, independently of any internet connection! Always.
+## Build and review
 
-It has a radically **simple, yet powerful** interface, allowing you to tweak many things in the settings, but being lightweight when you use it. It's really easy to use! For instance, you can **just resize the QR code** with your mouse via dragging and dropping. Its **lightweight** size also makes it fast and easy to install – even on mobile connections.
+No npm dependencies or compilation are needed for extension packaging:
 
-It is inspired by [the old Offline QR code generator add-on](https://github.com/catholicon/OfflineQR) for Firefox 56 and lower. This extension only works with modern Firefox versions.
+```sh
+node --test tests/payload.test.mjs
+(cd extension && zip -q -r ../lilium-qr-cards-1.0.0.zip .)
+```
 
-## Download
+The ZIP's root contains `manifest.json`. To try it temporarily in Firefox 142+, open `about:debugging#/runtime/this-firefox`, select **Load Temporary Add-on**, and choose `extension/manifest.json`. Optionally run `web-ext lint --source-dir extension`. The complete readable encoder ships in the extension, with provenance under [third_party](third_party/README.md).
 
-**[![Get it for Firefox!](https://extensionworkshop.com/assets/img/documentation/publish/get-the-addon-178x60px.dad84b42.png)](https://addons.mozilla.org/firefox/addon/offline-qr-code-generator/?utm_source=github.com&utm_medium=git&utm_content=download-button&utm_campaign=github)**
+## Origins and license
 
-> **BTW:** If you want to search and insert emojis easily on all your websites, do check out our **[Awesome Emoji Picker](https://github.com/rugk/awesome-emoji-picker/?utm_source=github.com&utm_medium=git&utm_content=download-button&&utm_campaign=github-btw-do-you-also-know-readme)** too!
+Adapted from [Offline QR Code Generator](https://github.com/rugk/offline-qr-code), upstream commit `543e91d1b1545b38d501a5b3fa90abbe1467314c`. This edition replaces the URL/text and page/context-menu workflows with dedicated contact/Wi-Fi cards and retains the QR encoder used by the original project and replaces its SVG wrapper. The new interface, icon, manifest, and card serializers are provided by Lilium Labs. Original notices are retained in [LICENSE.md](LICENSE.md). This is not affiliated with the original extension or Mozilla.
 
-## How to support us?
+## Optional test dependencies
 
-You don't need to be able to write code to support this project!
-You can e.g. **review and like the add-on** or this GitHub repo, you can add translations or do documentation tasks.
-
-See the [contributing guidelines](CONTRIBUTING.md) for more information on how you can help and vote for this browser extension.
-
-In any case, spread the word and recommend it to others! 🤗😍
-
-## In action…
-
-![showing resizing](assets/screencasts/qrResize.gif)
-
-See:
-* [More screencasts](assets/screencasts)
-* [More screenshots](assets/screenshots)
-
-## Features
-* Puts your privacy first! Privacy is the default here, so it is generating QR codes offline.
-* Follows [Firefox Photon Design](https://design.firefox.com/photon/).
-* Has a simple, but intuitive and usable User Interface.
-* Uses an up-to-date, great and customizable [libraries](https://github.com/werthdavid/kjua).
-* You can generate and save QR codes as SVG or Canvas (PNG image)!
-* You can choose the size of the QR code and customize things.
-* Is completely internationalized (i18n).
-* You can use a shortcut (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F10</kbd>) for generating the QR code.
-* Generates QR codes from selected text on the website.
-* Has complete Unicode/UTF-8/Emoji support.
-* Looks good on desktop and mobile devices, i.e. it is responsive!
-* Translated in English and German already. [Contribute your own language!](CONTRIBUTING.md#Translations)
-* Compatible with Firefox for Android
-* Uses up-to-date features and APIs of Firefox for efficient and clean code.
-* Settings are synced across devices with Firefox Sync.
-* Settings can be managed by your administrator. (see [issue #177](https://github.com/rugk/offline-qr-code/issues/177))
-
-## Notes
-
-”QR Code” is a registered trademark of DENSO WAVE.
-
-## Contribute
-
-Want to contribute? There are multiple ways you can contribute to this project. Here are some ideas:
-
-* 📃 [Translate this add-on into multiple languages!](./CONTRIBUTING.md#translations)
-* 🐛 [Fix some easy issues and get started in add-on development](CONTRIBUTING.md#coding) (or just try out the development version)
-* 💡 [Or check out some other add-on issues](CONTRIBUTING.md#need-ideas) (or translate them).
-
-Or, in any case, [support us by spreading the word!](./CONTRIBUTING.md#support-us) ❤️
-
-Checkout our contributing guidelines in [CONTRIBUTING.md](./CONTRIBUTING.md) for details.
+Run `npm install --no-save jsdom jsqr` and then `node --test tests/popup.cjs` for a headless DOM test with independent QR decoding. It does not launch Firefox and is not a replacement for manual Firefox QA or Android scanner QA.
